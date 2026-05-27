@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SyncWatch — Смотри вместе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body class="page-home" data-theme="dark">
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <!-- Theme toggle -->
+  <button class="theme-toggle" id="theme-toggle" title="Сменить тему">🌙</button>
+
+  <div class="home-container">
+    <div class="home-logo">
+      <div class="logo-icon">▶</div>
+      <h1>SyncWatch</h1>
+      <p>Смотри видео синхронно с друзьями</p>
+    </div>
+
+    <div class="home-card glass">
+      <!-- Выбор аватарки -->
+      <div class="field">
+        <label>Выбери аватарку</label>
+        <div class="avatar-picker" id="avatar-picker">
+          <span class="avatar-opt selected" data-avatar="😀">😀</span>
+          <span class="avatar-opt" data-avatar="😎">😎</span>
+          <span class="avatar-opt" data-avatar="🤓">🤓</span>
+          <span class="avatar-opt" data-avatar="🥳">🥳</span>
+          <span class="avatar-opt" data-avatar="😺">😺</span>
+          <span class="avatar-opt" data-avatar="🐶">🐶</span>
+          <span class="avatar-opt" data-avatar="🦊">🦊</span>
+          <span class="avatar-opt" data-avatar="🐸">🐸</span>
+          <span class="avatar-opt" data-avatar="🦄">🦄</span>
+          <span class="avatar-opt" data-avatar="🐲">🐲</span>
+          <span class="avatar-opt" data-avatar="👻">👻</span>
+          <span class="avatar-opt" data-avatar="🤖">🤖</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="username">Твоё имя</label>
+        <input type="text" id="username" placeholder="Как тебя зовут?" maxlength="20" autocomplete="off">
+      </div>
+
+      <button class="btn-glow" id="btn-create">
+        <span class="btn-icon">✦</span>
+        Создать комнату
+      </button>
+
+      <!-- Пароль при создании -->
+      <div class="password-toggle">
+        <label class="checkbox-wrap">
+          <input type="checkbox" id="use-password">
+          <span class="checkmark"></span>
+          Защитить паролем
+        </label>
+      </div>
+      <div class="field password-field" id="password-field" style="display:none">
+        <input type="text" id="room-password" placeholder="Придумай пароль" maxlength="20" autocomplete="off">
+      </div>
+
+      <div class="separator"><span>или войди по коду</span></div>
+
+      <div class="field">
+        <label for="room-code">Код комнаты</label>
+        <input type="text" id="room-code" placeholder="XXXXXX" maxlength="6" autocomplete="off">
+      </div>
+
+      <button class="btn-outline" id="btn-join">Войти →</button>
+
+      <div class="msg-box" id="message"></div>
+    </div>
+
+    <!-- История комнат -->
+    <div class="history-section" id="history-section" style="display:none">
+      <div class="history-title">📜 Недавние комнаты</div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+
+    <div class="home-features">
+      <div class="feature glass-light">
+        <div class="feature-icon">🎥</div>
+        <div>YouTube, Vimeo, Twitch, VK и др.</div>
+      </div>
+      <div class="feature glass-light">
+        <div class="feature-icon">⚡</div>
+        <div>Точная синхронизация</div>
+      </div>
+      <div class="feature glass-light">
+        <div class="feature-icon">💬</div>
+        <div>Чат и реакции</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка пароля -->
+  <div class="modal" id="password-modal" style="display:none">
+    <div class="modal-box glass">
+      <h3>🔒 Комната защищена</h3>
+      <p>Введите пароль для входа</p>
+      <div class="field">
+        <input type="password" id="enter-password" placeholder="Пароль" autocomplete="off">
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-outline" id="cancel-password">Отмена</button>
+        <button class="btn-glow" id="submit-password">Войти</button>
+      </div>
+      <div class="msg-box" id="password-error"></div>
+    </div>
+  </div>
+
+  <!-- Звуки -->
+  <audio id="snd-join" src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2LkZWPgoF8gYeMkJOQjIaAe36Bg4aIhoJ+fHt/goaIiIaEgX9+foCDhYaFg4F/fn9/gYOEhIOCgH9+fn+AgoODgoGAf35+f4CBgoKBgIB/fn5/gIGBgYGAgH9/fn+AgIGBgIB/f39/f4CAgICAf39/f39/gICAgH9/f39/f4CAgIB/f39/f39/gICAf39/f39/f3+AgIB/f39/f39/f4CAf39/f39/f39/gIB/f39/f39/f39/gH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/fw==" preload="auto"></audio>
+  <audio id="snd-msg" src="data:audio/wav;base64,UklGRl4FAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YToFAACAgICAgICAgICAgICAgICAgICAgICAgIB/f39/f39/f35+fn5+fn19fX19fXx8fHx8e3t7e3t6enp6eXl5eXl4eHh4d3d3d3Z2dnZ1dXV1dHR0dHNzc3NycnJycXFxcXBwcHBvb29vbm5ubm1tbW1sbGxsa2tra2pqamppaWlpaGhoaGdnZ2dmZmZmZWVlZWRkZGRjY2NjYmJiYmFhYWFgYGBgX19fX15eXl5dXV1dXFxcXFtbW1taWlpaWVlZWVhYWFhXV1dXVlZWVlVVVVVUVFRUU1NTU1JSUlJRUVFRUFBQUE9PT09OTk5OTU1NTUxMTExLS0tLSkpKSklJSUlISEhIR0dHR0ZGRkZFRUVFREREREFC" preload="auto"></audio>
+
+  <script src="/main.js"></script>
+</body>
+</html>

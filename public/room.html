@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SyncWatch — Комната</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body class="page-room" data-theme="dark">
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <!-- Reactions overlay -->
+  <div class="reactions-overlay" id="reactions-overlay"></div>
+
+  <!-- Drawing canvas overlay -->
+  <canvas class="draw-canvas" id="draw-canvas"></canvas>
+
+  <!-- Countdown overlay -->
+  <div class="countdown-overlay" id="countdown-overlay" style="display:none">
+    <div class="countdown-number" id="countdown-number">5</div>
+  </div>
+
+  <!-- Achievement popup -->
+  <div class="achievement-popup" id="achievement-popup" style="display:none">
+    <div class="ach-icon" id="ach-icon">🏆</div>
+    <div class="ach-info">
+      <div class="ach-title" id="ach-title">Достижение!</div>
+      <div class="ach-desc" id="ach-desc">Описание</div>
+    </div>
+  </div>
+
+  <!-- Error overlay -->
+  <div class="overlay" id="overlay" style="display:none">
+    <div class="overlay-box glass">
+      <div id="ov-icon" style="font-size:3rem;margin-bottom:12px;">❌</div>
+      <h2 id="ov-title">Ошибка</h2>
+      <p id="ov-text"></p>
+      <a href="/" class="btn-glow" style="margin-top:20px;display:inline-flex;">← Домой</a>
+    </div>
+  </div>
+
+  <!-- Autoplay overlay -->
+  <div class="overlay" id="autoplay-overlay" style="display:none">
+    <div class="overlay-box glass" style="cursor:pointer" id="autoplay-box">
+      <div style="font-size:3rem;margin-bottom:12px;">▶</div>
+      <h2>Нажмите для воспроизведения</h2>
+    </div>
+  </div>
+
+  <!-- Ready check overlay -->
+  <div class="overlay ready-overlay" id="ready-overlay" style="display:none">
+    <div class="overlay-box glass">
+      <h2>⏳ Проверка готовности</h2>
+      <div class="ready-progress"><span id="ready-count">0</span> / <span id="ready-total">0</span></div>
+      <button class="btn-glow" id="btn-ready" style="margin-top:16px;">✓ Готов!</button>
+    </div>
+  </div>
+
+  <!-- Game overlay -->
+  <div class="overlay" id="game-overlay" style="display:none">
+    <div class="overlay-box glass game-box">
+      <h2 id="game-title">🎮 Мини-игра</h2>
+      <div id="game-content"></div>
+      <button class="btn-outline" id="close-game" style="margin-top:16px;display:none;">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Share modal -->
+  <div class="modal" id="share-modal" style="display:none">
+    <div class="modal-box glass">
+      <h3>📤 Поделиться</h3>
+      <p>Отправь ссылку друзьям</p>
+      <div class="share-buttons">
+        <a class="share-btn telegram" id="share-tg" target="_blank">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.2-.04-.28-.02-.12.02-1.96 1.25-5.54 3.67-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.98-1.73 6.64-2.87 7.97-3.43 3.8-1.57 4.59-1.85 5.1-1.85.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.27-.04.43z"/></svg>
+          Telegram
+        </a>
+        <a class="share-btn whatsapp" id="share-wa" target="_blank">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a class="share-btn vk" id="share-vk" target="_blank">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4 8.47 4 7.939c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.847 2.49 2.27 4.675 2.853 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.305-.491.745-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+          VK
+        </a>
+        <button class="share-btn copy" id="share-copy">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          Копировать
+        </button>
+      </div>
+      <div id="qr-code" style="margin-top:16px;"></div>
+      <button class="btn-outline" id="close-share" style="margin-top:16px;">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Stats modal -->
+  <div class="modal" id="stats-modal" style="display:none">
+    <div class="modal-box glass">
+      <h3>📊 Статистика</h3>
+      <div class="stats-grid" id="stats-content"></div>
+      <canvas id="stats-chart" width="280" height="120" style="margin-top:12px;"></canvas>
+      <button class="btn-outline" id="export-chat" style="margin-top:12px;">💾 Экспорт чата</button>
+      <button class="btn-outline" id="close-stats" style="margin-top:8px;">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Countdown modal -->
+  <div class="modal" id="countdown-modal" style="display:none">
+    <div class="modal-box glass">
+      <h3>⏱ Таймер</h3>
+      <div class="countdown-buttons">
+        <button class="btn-outline" data-sec="3">3с</button>
+        <button class="btn-outline" data-sec="5">5с</button>
+        <button class="btn-outline" data-sec="10">10с</button>
+        <button class="btn-outline" data-sec="30">30с</button>
+      </div>
+      <button class="btn-outline" id="cancel-countdown-modal" style="margin-top:16px;">Отмена</button>
+    </div>
+  </div>
+
+  <!-- Bookmark modal -->
+  <div class="modal" id="bookmark-modal" style="display:none">
+    <div class="modal-box glass">
+      <h3>🔖 Добавить закладку</h3>
+      <div class="field">
+        <input type="text" id="bookmark-label" placeholder="Название момента" maxlength="50">
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-outline" id="cancel-bookmark">Отмена</button>
+        <button class="btn-glow" id="save-bookmark">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emoji picker -->
+  <div class="emoji-picker" id="emoji-picker" style="display:none">
+    <div class="emoji-grid">
+      <span>😀</span><span>😂</span><span>🥹</span><span>😍</span><span>🥰</span><span>😘</span><span>😎</span><span>🤓</span>
+      <span>🤔</span><span>🤨</span><span>😏</span><span>😒</span><span>🙄</span><span>😬</span><span>😱</span><span>😨</span>
+      <span>😢</span><span>😭</span><span>😤</span><span>🤬</span><span>👍</span><span>👎</span><span>👏</span><span>🙌</span>
+      <span>🔥</span><span>❤️</span><span>💔</span><span>💯</span><span>✨</span><span>🎉</span><span>🎊</span><span>💀</span>
+      <span>👀</span><span>🤯</span><span>😮</span><span>🥺</span><span>🤡</span><span>💩</span><span>👻</span><span>🤖</span>
+    </div>
+  </div>
+
+  <div class="room-grid" id="room-content">
+
+    <!-- ══════ LEFT: video ══════ -->
+    <div class="room-left">
+
+      <!-- Top bar -->
+      <div class="top-bar glass-light">
+        <a href="/" class="top-logo">▶ SyncWatch</a>
+        
+        <div class="room-badge" id="badge" title="Скопировать">
+          <span id="room-code">---</span>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="7" height="7" rx="1"/><path d="M5 5h5v7H3V7"/></svg>
+        </div>
+        
+        <button class="icon-btn" id="btn-share" title="Поделиться">📤</button>
+        
+        <div class="top-status">
+          <span class="dot" id="dot"></span>
+          <span id="status-text">…</span>
+        </div>
+        
+        <div class="top-users">👥 <span id="user-count">0</span></div>
+        <div class="top-role" id="role-badge"></div>
+        
+        <div class="top-controls">
+          <button class="icon-btn" id="btn-draw" title="Рисовать">✏️</button>
+          <button class="icon-btn" id="btn-screenshot" title="Скриншот">📸</button>
+          <button class="icon-btn" id="btn-pip" title="PiP">📌</button>
+          <button class="icon-btn" id="btn-theater" title="Кинотеатр">🎬</button>
+          <button class="icon-btn" id="btn-filters" title="Фильтры">🎨</button>
+          <button class="icon-btn" id="btn-stats" title="Статистика">📊</button>
+          <button class="icon-btn" id="btn-theme">🌙</button>
+          <button class="icon-btn" id="btn-sound">🔔</button>
+        </div>
+      </div>
+
+      <!-- Host controls -->
+      <div class="host-controls" id="host-controls" style="display:none">
+        <div class="url-row">
+          <input type="url" id="url-input" placeholder="YouTube / Vimeo / Twitch / VK / mp4...">
+          <button class="btn-glow btn-sm" id="btn-load">▶</button>
+        </div>
+        <div class="host-buttons">
+          <button class="btn-outline btn-xs" id="btn-ready-check">✓ Готовы?</button>
+          <button class="btn-outline btn-xs" id="btn-countdown">⏱</button>
+          <button class="btn-outline btn-xs" id="btn-playlist-toggle">📋</button>
+          <button class="btn-outline btn-xs" id="btn-voting">🗳️</button>
+          <button class="btn-outline btn-xs" id="btn-game">🎮</button>
+          <button class="btn-outline btn-xs" id="btn-loop">🔁</button>
+          <select class="speed-select" id="speed-select">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pinned message -->
+      <div class="pinned-msg glass-light" id="pinned-msg" style="display:none">
+        <span class="pin-icon">📌</span>
+        <span class="pin-text" id="pinned-text"></span>
+        <button class="pin-close" id="unpin-btn">✕</button>
+      </div>
+
+      <!-- Playlist panel -->
+      <div class="playlist-panel glass-light" id="playlist-panel" style="display:none">
+        <div class="playlist-header">
+          <span>📋 Плейлист</span>
+          <span class="voting-badge" id="voting-badge" style="display:none">🗳️ Голосование</span>
+          <button class="icon-btn btn-xs" id="btn-playlist-close">✕</button>
+        </div>
+        <div class="playlist-add">
+          <input type="url" id="playlist-url" placeholder="Ссылка">
+          <input type="text" id="playlist-title" placeholder="Название" maxlength="50">
+          <button class="btn-glow btn-xs" id="btn-playlist-add">+</button>
+        </div>
+        <div class="playlist-items" id="playlist-items"></div>
+      </div>
+
+      <!-- Bookmarks bar -->
+      <div class="bookmarks-bar" id="bookmarks-bar" style="display:none">
+        <span class="bm-title">🔖 Закладки:</span>
+        <div class="bm-list" id="bm-list"></div>
+        <button class="btn-outline btn-xs" id="btn-add-bookmark">+</button>
+      </div>
+
+      <!-- Filters panel -->
+      <div class="filters-panel glass-light" id="filters-panel" style="display:none">
+        <div class="filter-row">
+          <label>Яркость</label>
+          <input type="range" id="filter-brightness" min="50" max="150" value="100">
+        </div>
+        <div class="filter-row">
+          <label>Контраст</label>
+          <input type="range" id="filter-contrast" min="50" max="150" value="100">
+        </div>
+        <div class="filter-row">
+          <label>Насыщенность</label>
+          <input type="range" id="filter-saturate" min="0" max="200" value="100">
+        </div>
+        <div class="filter-presets">
+          <button data-filter="none">Сброс</button>
+          <button data-filter="grayscale">Ч/Б</button>
+          <button data-filter="sepia">Сепия</button>
+          <button data-filter="invert">Инверт</button>
+        </div>
+      </div>
+
+      <!-- Player -->
+      <div class="player-wrap" id="player-wrap">
+        <div class="player-empty" id="player-empty">
+          <div style="font-size:3rem;margin-bottom:10px;opacity:.5">🎬</div>
+          <div>Ожидание видео…</div>
+        </div>
+        <video id="vid" preload="auto" playsinline style="display:none"></video>
+        <div class="vid-block" id="vid-block" style="display:none"></div>
+        
+        <!-- Loop indicator -->
+        <div class="loop-indicator" id="loop-indicator" style="display:none">🔁 A-B</div>
+        
+        <!-- Reactions bar -->
+        <div class="reactions-bar" id="reactions-bar">
+          <button class="reaction-btn" data-emoji="😂">😂</button>
+          <button class="reaction-btn" data-emoji="❤️">❤️</button>
+          <button class="reaction-btn" data-emoji="🔥">🔥</button>
+          <button class="reaction-btn" data-emoji="👏">👏</button>
+          <button class="reaction-btn" data-emoji="😮">😮</button>
+          <button class="reaction-btn" data-emoji="🎉">🎉</button>
+          <button class="reaction-btn" data-emoji="💯">💯</button>
+          <button class="reaction-btn" data-emoji="🤯">🤯</button>
+        </div>
+      </div>
+
+      <!-- Timecode bar -->
+      <div class="time-bar glass-light">
+        <span class="tc" id="tc">00:00 / 00:00</span>
+        <span class="speed-indicator" id="speed-indicator" style="display:none">1x</span>
+        <span class="sync-dot" id="sync-status">● Ожидание</span>
+      </div>
+
+      <!-- Users -->
+      <div class="users-row" id="users-row"></div>
+    </div>
+
+    <!-- ══════ RIGHT: chat ══════ -->
+    <div class="chat-col glass" id="chat-col">
+      <div class="chat-head">
+        <span>💬 Чат</span>
+        <button class="icon-btn btn-xs chat-collapse" id="btn-chat-collapse">◀</button>
+      </div>
+      <div class="chat-body" id="chat-body"></div>
+      <div class="reply-bar" id="reply-bar" style="display:none">
+        <span>↩️ <span id="reply-to-name"></span></span>
+        <button id="cancel-reply">✕</button>
+      </div>
+      <div class="chat-foot">
+        <button class="icon-btn btn-xs" id="btn-emoji">😀</button>
+        <input type="text" id="chat-in" placeholder="Сообщение…" maxlength="500" autocomplete="off">
+        <button class="icon-btn btn-xs" id="btn-spoiler" title="Спойлер">👁️</button>
+        <button class="icon-btn btn-xs" id="btn-timestamp" title="Таймкод">⏱</button>
+        <button class="btn-glow btn-sm" id="btn-chat">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-box" id="toasts"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="/room.js"></script>
+</body>
+</html>
